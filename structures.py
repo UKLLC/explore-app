@@ -1058,7 +1058,7 @@ def make_schema_description(schemas):
     # Make the study tab variables
     schemas = schemas[constants.SOURCE_SUMMARY_VARS.keys()].rename(columns = constants.SOURCE_SUMMARY_VARS)
     schemas["Number of datasets"] = schemas["Number of datasets"].astype(int)
-    schemas["Participant count"] = schemas["Participant count"].astype(int)
+    schemas["Participant count"] = schemas["Participant count"].astype("Int64")
     # covid only flag
     if schemas["Covid Restrictions"].iloc[0] == 1.0:
         schemas["Covid Restrictions"] = "Study data can only be used for COVID-19 research"

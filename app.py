@@ -87,6 +87,7 @@ es = searchbox_connect()
 datasets_df = dataIO.get_datasets()
 dataset_counts = datasets_df[["source", "table", "participant_count", "Type"]]
 source_info = dataIO.get_sources()
+
 spine = datasets_df[["source", "table"]].drop_duplicates(subset = ["source", "table"])
 map_data = dataIO.get_region_counts()
 gj = dataIO.load_geojson()
@@ -1056,7 +1057,7 @@ def main_search(click, enter, s, include_dropdown, exclude_dropdown, cl_1, age_s
         if len(search_results) != 0:
             info = pd.DataFrame(search_results).drop_duplicates(subset=["source"])
             search_results_table = struct.sources_list(app, info, "main_search")
-            search_text = "Showing {} data sources".format(len(set(info["source"])))
+            search_text = "{} data sources".format(len(set(info["source"])))
         else:
             search_results_table = None
             search_text = "No results"
