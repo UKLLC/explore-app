@@ -177,7 +177,8 @@ def get_labels(table_id):
         'dataset_id',
         'data_source_id',
         'variable_definition_id',
-        'value_definition_id'
+        'value_definition_id',
+        'dataset_component_id'
     ]
     df = df.drop(columns=[c for c in cols_to_drop if c in df.columns])
     # rename to match expected format
